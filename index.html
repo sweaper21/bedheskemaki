@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dua Slide Interaktif</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            background: radial-gradient(circle at center, #89f7fe, #66a6ff);
+            transition: background 0.3s ease;
+            position: relative;
+            will-change: background;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .btn-masuk {
+            padding: 12px 25px;
+            font-size: 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-masuk:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        /* Teks besar memenuhi layar */
+        .text-muncul {
+            font-size: 18vw; /* proporsional dengan lebar layar */
+            font-weight: 900;
+            color: #222;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+            line-height: 1;
+            user-select: none;
+        }
+
+        /* Efek muncul */
+        .show-text {
+            opacity: 1 !important;
+            transform: scale(1) !important;
+        }
+
+        /* Efek transisi antar slide */
+        .fade-out {
+            opacity: 0;
+            transition: opacity 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="slide1">
+        <button class="btn-masuk" onclick="keSlideDua()">Open</button>
+    </div>
+
+    <div class="container" id="slide2" style="display:none;">
+        <div id="text-muncul" class="text-muncul">Nendra<br>Koplak!</div>
+    </div>
+
+    <script>
+        // Fungsi untuk pindah ke slide kedua
+        function keSlideDua() {
+            const slide1 = document.getElementById('slide1');
+            const slide2 = document.getElementById('slide2');
+            const text = document.getElementById('text-muncul');
+
+            // Hilangkan slide 1 dengan efek fade
+            slide1.classList.add('fade-out');
+            setTimeout(() => {
+                slide1.style.display = 'none';
+                slide2.style.display = 'block';
+                setTimeout(() => {
+                    text.classList.add('show-text');
+                }, 200);
+            }, 600);
+        }
+
+        // Efek background bergerak mengikuti pergerakan kursor
+        document.addEventListener('mousemove', (e) => {
+            // Posisi kursor
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            // Variabel warna untuk gradasi
+            const color1 = `hsl(${(x * 360)}, 80%, 70%)`;
+            const color2 = `hsl(${(y * 360)}, 80%, 60%)`;
+
+            // Menentukan posisi latar belakang yang bergerak dengan efek paralaks
+            const moveX = (x - 0.5) * 50; // Efek paralaks horizontal
+            const moveY = (y - 0.5) * 50; // Efek paralaks vertikal
+
+            // Atur background dengan gradasi dinamis dan latar belakang yang bergerak
+            document.body.style.background = `radial-gradient(circle at ${50 + moveX}% ${50 + moveY}%, ${color1}, ${color2})`;
+        });
+    </script>
+
+</body>
+</html>
